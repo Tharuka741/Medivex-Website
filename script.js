@@ -3,55 +3,55 @@ const doctorData = [
     specialty: "USA",
     name: "Neostrata",
     credentials: "Science-backed AHA skincare and dermatologist-recommended products.",
-    image: "./hero-main.png",
+    image: "./assets/partners/marquee/2.png",
   },
   {
     specialty: "Spain",
     name: "Cantabria Labs",
     credentials: "Pharmaceutical-grade cosmeceuticals and photoprotection solutions.",
-    image: "./ref-shape-1.png",
+    image: "./assets/partners/marquee/3.png",
   },
   {
     specialty: "Global Partner",
     name: "Nutralike Healthcare",
     credentials: "Nutraceuticals and ethical pharmaceutical supplements.",
-    image: "./hero-card.png",
+    image: "./assets/partners/marquee/4.png",
   },
   {
     specialty: "Global Partner",
     name: "LSI",
     credentials: "Exclusive distribution partner in the Medivex portfolio.",
-    image: "./hero-main.png",
+    image: "./assets/partners/marquee/10.png",
   },
   {
     specialty: "Global Partner",
     name: "StarCombo",
     credentials: "Combination therapy and pharmaceutical combo products.",
-    image: "./hero-card.png",
+    image: "./assets/partners/marquee/8.png",
   },
   {
     specialty: "Local Partner",
     name: "Eastatiq",
     credentials: "Exclusive distribution partner within the local Sri Lankan portfolio.",
-    image: "./ref-shape-1.png",
+    image: "./assets/partners/marquee/7.png",
   },
   {
     specialty: "Local Partner",
     name: "Lifederma",
     credentials: "Local dermatology-focused portfolio partner.",
-    image: "./hero-main.png",
+    image: "./assets/partners/marquee/6.png",
   },
   {
     specialty: "Local Partner",
     name: "Nexien",
     credentials: "Exclusive partner supporting the growing local range.",
-    image: "./hero-card.png",
+    image: "./assets/partners/marquee/9.png",
   },
   {
     specialty: "Local Partner",
     name: "Skin Myth's",
     credentials: "Local skincare portfolio partner in the Medivex network.",
-    image: "./ref-shape-1.png",
+    image: "./assets/partners/marquee/11.png",
   },
 ];
 
@@ -173,7 +173,7 @@ function renderDoctors() {
       (doctor) => `
         <article class="doctor-card">
           <div class="doctor-photo">
-            <img src="${doctor.image}" alt="${doctor.name}, ${doctor.specialty}" loading="lazy" />
+            <img src="${doctor.image}" alt="${doctor.name} logo" loading="lazy" />
           </div>
           <div class="doctor-content">
             <div>
@@ -181,7 +181,6 @@ function renderDoctors() {
               <h3>${doctor.name}</h3>
               <p>${doctor.credentials}</p>
             </div>
-            <span class="doctor-logo" aria-hidden="true"></span>
           </div>
         </article>
       `,
