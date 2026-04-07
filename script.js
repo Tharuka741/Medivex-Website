@@ -373,21 +373,25 @@ function setupBenefitStack() {
     const phaseOne = clamp(progress / 0.5);
     const phaseTwo = clamp((progress - 0.5) / 0.5);
 
-    const firstTranslate = lerp(0, -10, phaseOne) + lerp(0, -10, phaseTwo);
-    const secondTranslate = lerp(108, 0, phaseOne) + lerp(0, -10, phaseTwo);
+    const firstTranslate = 0;
+    const secondTranslate = lerp(108, 0, phaseOne);
     const thirdTranslate = lerp(108, 0, phaseTwo);
 
-    const firstScale = lerp(1, 0.965, phaseOne) * lerp(1, 0.965, phaseTwo);
-    const secondScale = lerp(1, 1, phaseOne) * lerp(1, 0.968, phaseTwo);
-    const thirdScale = lerp(1, 1, phaseTwo);
+    const firstScale = 1;
+    const secondScale = 1;
+    const thirdScale = 1;
 
     benefitBackCard.style.transform = `translate3d(0, ${firstTranslate}%, 0) scale(${firstScale})`;
     benefitMidCard.style.transform = `translate3d(0, ${secondTranslate}%, 0) scale(${secondScale})`;
     benefitFrontCard.style.transform = `translate3d(0, ${thirdTranslate}%, 0) scale(${thirdScale})`;
 
-    benefitBackCard.style.opacity = String(lerp(1, 0.88, phaseOne + phaseTwo * 0.4));
-    benefitMidCard.style.opacity = String(lerp(1, 0.9, phaseTwo));
-    benefitFrontCard.style.opacity = "1";
+    const firstOpacity = lerp(1, 0, phaseOne);
+    const secondOpacity = lerp(1, 0, phaseTwo);
+    const thirdOpacity = 1;
+
+    benefitBackCard.style.opacity = String(firstOpacity);
+    benefitMidCard.style.opacity = String(secondOpacity);
+    benefitFrontCard.style.opacity = String(thirdOpacity);
 
     ticking = false;
   };

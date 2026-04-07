@@ -713,18 +713,17 @@ body.is-scrolled .header-shell {
 .benefits-stack {
   position: sticky;
   top: 112px;
-  height: min(620px, calc(100vh - 148px));
+  height: calc(100svh - 112px + 2px);
   overflow: hidden;
-  border-radius: 34px;
 }
 
 .stack-card {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 0;
   border-radius: 34px;
-  box-shadow: 0 30px 70px rgba(88, 85, 119, 0.15);
+  box-shadow: none;
   will-change: transform, opacity;
   transform-origin: center top;
 }
@@ -733,14 +732,14 @@ body.is-scrolled .header-shell {
   z-index: 1;
   transform: translate3d(0, 0, 0) scale(1);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 248, 254, 0.98));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 253, 0.98));
 }
 
 .stack-card-mid {
   z-index: 2;
   transform: translate3d(0, 108%, 0) scale(1);
   background:
-    linear-gradient(180deg, rgba(228, 241, 250, 0.96), rgba(223, 243, 230, 0.96));
+    linear-gradient(180deg, rgba(237, 248, 240, 0.98), rgba(218, 240, 224, 0.98));
 }
 
 .stack-card-front {
@@ -755,7 +754,7 @@ body.is-scrolled .header-shell {
   display: grid;
   height: 100%;
   grid-template-columns: minmax(0, 0.56fr) minmax(300px, 0.44fr);
-  align-items: end;
+  align-items: center;
   gap: 28px;
   padding: 28px;
 }
@@ -763,7 +762,7 @@ body.is-scrolled .header-shell {
 .stack-card-copy {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   padding: 6px 6px 8px 0;
 }
 
@@ -774,17 +773,27 @@ body.is-scrolled .header-shell {
   min-height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
-  color: var(--muted);
+  background: rgba(21, 101, 163, 0.12);
+  color: var(--deep);
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
+.stack-card-back .stack-card-kicker {
+  background: var(--deep);
+  color: #ffffff;
+}
+
+.stack-card-mid .stack-card-kicker {
+  background: rgba(21, 101, 163, 0.18);
+  color: var(--deep);
+}
+
 .stack-card-front .stack-card-kicker {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--accent-2);
+  background: var(--accent-2);
+  color: var(--deep);
 }
 
 .stack-card h3 {
@@ -826,17 +835,18 @@ body.is-scrolled .header-shell {
 }
 
 .stack-card-back .stack-card-number {
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--deep);
+  background: var(--deep);
+  color: #ffffff;
 }
 
 .stack-card-mid .stack-card-number {
   background: rgba(21, 101, 163, 0.9);
+  color: #ffffff;
 }
 
 .stack-card-front .stack-card-number {
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--deep);
+  background: var(--accent-2);
+  color: #ffffff;
 }
 
 .stack-card-media {
@@ -865,7 +875,7 @@ body.is-scrolled .header-shell {
 }
 
 .stack-card-copy-front {
-  max-width: 340px;
+  max-width: none;
 }
 
 .stack-card-sparkles {
@@ -2098,7 +2108,7 @@ body.is-scrolled .header-shell {
   }
 
   .benefits-stack {
-    height: min(560px, calc(100vh - 160px));
+    height: calc(100svh - 112px + 2px);
   }
 
   .stack-card-layout-back,
