@@ -419,19 +419,35 @@ function setupHeaderState() {
 function setupMobileMenu() {
   if (!menuToggle || !navArea) return;
 
-  const closeMenu = () => {
-    menuToggle.setAttribute("aria-expanded", "false");
-    navArea.classList.remove("is-open");
+  const setMenuState = (isOpen) => {
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    navArea.classList.toggle("is-open", isOpen);
   };
+
+  const closeMenu = () => {
+    setMenuState(false);
+  };
+
+  setMenuState(false);
 
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    navArea.classList.toggle("is-open", !isOpen);
+    setMenuState(!isOpen);
   });
 
   navArea.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!navArea.classList.contains("is-open")) return;
+    if (navArea.contains(event.target) || menuToggle.contains(event.target)) return;
+    closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
   });
 
   window.addEventListener("resize", () => {
@@ -445,7 +461,9 @@ function setupProductCards() {
   const cards = [...productGrid.querySelectorAll("[data-product-card]")];
   if (!cards.length) return;
 
-  const mobileQuery = window.matchMedia("(max-width: 860px)");
+  const compactProductQuery = window.matchMedia(
+    "(max-width: 1024px), (hover: none), (pointer: coarse)",
+  );
   const defaultCard = cards[0];
   let currentActiveCard = defaultCard;
 
@@ -471,7 +489,7 @@ function setupProductCards() {
   };
 
   const syncProductCardHeight = () => {
-    if (mobileQuery.matches) {
+    if (compactProductQuery.matches) {
       productGrid.style.removeProperty("--product-card-height");
       return;
     }
@@ -483,7 +501,7 @@ function setupProductCards() {
   };
 
   const activateCard = (activeCard = defaultCard) => {
-    if (mobileQuery.matches) {
+    if (compactProductQuery.matches) {
       currentActiveCard = defaultCard;
       productGrid.classList.remove("is-second-active");
       productGrid.style.removeProperty("--product-card-height");
@@ -520,10 +538,10 @@ function setupProductCards() {
     syncProductCardHeight();
   };
 
-  if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener("change", handleViewportChange);
+  if (typeof compactProductQuery.addEventListener === "function") {
+    compactProductQuery.addEventListener("change", handleViewportChange);
   } else {
-    mobileQuery.addListener(handleViewportChange);
+    compactProductQuery.addListener(handleViewportChange);
   }
 
   window.addEventListener("resize", syncProductCardHeight);
