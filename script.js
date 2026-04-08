@@ -149,6 +149,7 @@ const doctorTrack = document.querySelector("#team-track");
 const testimonialTrack = document.querySelector("#testimonial-track");
 const faqList = document.querySelector("#faq-list");
 const blogGrid = document.querySelector("#blog-grid");
+const productGrid = document.querySelector(".product-grid");
 const menuToggle = document.querySelector(".menu-toggle");
 const navArea = document.querySelector(".nav-area");
 const benefitStackWrap = document.querySelector("[data-benefit-stack-wrap]");
@@ -438,6 +439,105 @@ function setupMobileMenu() {
   });
 }
 
+function setupProductCards() {
+  if (!productGrid) return;
+
+  const cards = [...productGrid.querySelectorAll("[data-product-card]")];
+  if (!cards.length) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 860px)");
+  const defaultCard = cards[0];
+  let currentActiveCard = defaultCard;
+
+  const measureProductCardHeight = (card) => {
+    if (!card) return 0;
+
+    const preview = card.querySelector(".product-preview");
+    const detailPanel = card.querySelector(".product-detail-panel");
+    const detailContent = detailPanel?.querySelector(".product-detail-content");
+
+    const previewHeight = preview?.scrollHeight ?? 0;
+
+    let detailHeight = 0;
+    if (detailPanel) {
+      const detailStyles = window.getComputedStyle(detailPanel);
+      const paddingTop = Number.parseFloat(detailStyles.paddingTop) || 0;
+      const paddingBottom = Number.parseFloat(detailStyles.paddingBottom) || 0;
+      const contentHeight = detailContent?.scrollHeight ?? 0;
+      detailHeight = contentHeight + paddingTop + paddingBottom;
+    }
+
+    return Math.ceil(Math.max(previewHeight, detailHeight));
+  };
+
+  const syncProductCardHeight = () => {
+    if (mobileQuery.matches) {
+      productGrid.style.removeProperty("--product-card-height");
+      return;
+    }
+
+    const activeHeight = measureProductCardHeight(currentActiveCard);
+    if (activeHeight > 0) {
+      productGrid.style.setProperty("--product-card-height", `${activeHeight}px`);
+    }
+  };
+
+  const activateCard = (activeCard = defaultCard) => {
+    if (mobileQuery.matches) {
+      currentActiveCard = defaultCard;
+      productGrid.classList.remove("is-second-active");
+      productGrid.style.removeProperty("--product-card-height");
+      cards.forEach((card, index) => {
+        card.classList.toggle("is-active", index === 0);
+      });
+      return;
+    }
+
+    if (activeCard === currentActiveCard) return;
+
+    currentActiveCard = activeCard;
+    productGrid.classList.toggle("is-second-active", activeCard === cards[1]);
+    cards.forEach((card) => {
+      card.classList.toggle("is-active", card === activeCard);
+    });
+
+    syncProductCardHeight();
+    requestAnimationFrame(syncProductCardHeight);
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      activateCard(card);
+    });
+
+    card.addEventListener("focusin", () => {
+      activateCard(card);
+    });
+  });
+
+  const handleViewportChange = () => {
+    activateCard(currentActiveCard);
+    syncProductCardHeight();
+  };
+
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", handleViewportChange);
+  } else {
+    mobileQuery.addListener(handleViewportChange);
+  }
+
+  window.addEventListener("resize", syncProductCardHeight);
+
+  cards.forEach((card) => {
+    const productImage = card.querySelector(".product-photo");
+    if (!productImage || productImage.complete) return;
+
+    productImage.addEventListener("load", syncProductCardHeight);
+  });
+
+  syncProductCardHeight();
+}
+
 function init() {
   renderDoctors();
   renderTestimonials();
@@ -450,6 +550,7 @@ function init() {
   setupBenefitStack();
   setupHeaderState();
   setupMobileMenu();
+  setupProductCards();
 
   window.requestAnimationFrame(() => {
     document.body.classList.add("is-loaded");
