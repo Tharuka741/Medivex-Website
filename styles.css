@@ -639,11 +639,17 @@ body.is-scrolled .header-shell {
 }
 
 .brand-strip-track {
+  --brand-strip-duration: 20s;
   display: flex;
   flex: 0 0 auto;
   width: max-content;
   will-change: transform;
-  animation: brandStripScroll 20s linear infinite;
+  animation: brandStripScroll var(--brand-strip-duration) linear infinite;
+  animation-play-state: paused;
+}
+
+.brand-strip-track.is-ready {
+  animation-play-state: running;
 }
 
 .brand-strip-group {

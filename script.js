@@ -416,6 +416,70 @@ function setupHeaderState() {
   update();
 }
 
+function setupBrandStripMarquees() {
+  const marquees = [...document.querySelectorAll(".brand-strip-marquee")];
+  if (!marquees.length) return;
+
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotionQuery.matches) return;
+
+  const MARQUEE_PIXELS_PER_SECOND = 60;
+  let resizeFrame = 0;
+
+  const waitForImageReady = (image) => {
+    const decodeImage = () =>
+      typeof image.decode === "function" ? image.decode().catch(() => undefined) : Promise.resolve();
+
+    if (image.complete) {
+      return decodeImage();
+    }
+
+    return new Promise((resolve) => {
+      const handleReady = () => {
+        decodeImage().finally(resolve);
+      };
+
+      image.addEventListener("load", handleReady, { once: true });
+      image.addEventListener("error", resolve, { once: true });
+    });
+  };
+
+  const syncMarquee = async (marquee) => {
+    const track = marquee.querySelector(".brand-strip-track");
+    const firstGroup = track?.querySelector(".brand-strip-group");
+    if (!track || !firstGroup) return;
+
+    const images = [...firstGroup.querySelectorAll("img")];
+    await Promise.all(images.map(waitForImageReady));
+
+    const groupWidth = firstGroup.getBoundingClientRect().width;
+    if (!groupWidth) return;
+
+    const duration = Math.max(groupWidth / MARQUEE_PIXELS_PER_SECOND, 12);
+    track.style.setProperty("--brand-strip-duration", `${duration}s`);
+    track.classList.add("is-ready");
+  };
+
+  const syncAllMarquees = () => {
+    marquees.forEach((marquee) => {
+      void syncMarquee(marquee);
+    });
+  };
+
+  const queueSync = () => {
+    if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      syncAllMarquees();
+    });
+  };
+
+  window.addEventListener("load", syncAllMarquees, { once: true });
+  window.addEventListener("pageshow", syncAllMarquees);
+  window.addEventListener("resize", queueSync, { passive: true });
+  syncAllMarquees();
+}
+
 function setupMobileMenu() {
   if (!menuToggle || !navArea) return;
 
@@ -567,6 +631,7 @@ function init() {
   setupParallax();
   setupBenefitStack();
   setupHeaderState();
+  setupBrandStripMarquees();
   setupMobileMenu();
   setupProductCards();
 

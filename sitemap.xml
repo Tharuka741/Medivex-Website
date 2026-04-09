@@ -8,32 +8,27 @@
 
 
 <url>
-  <loc>https://www.medivex.lk/</loc>
+  <loc>https://medivex.lk/</loc>
   <lastmod>2026-04-08T15:39:22+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
-  <loc>https://www.medivex.lk/index.html</loc>
+  <loc>https://medivex.lk/about</loc>
   <lastmod>2026-04-08T15:39:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.medivex.lk/about.html</loc>
+  <loc>https://medivex.lk/manufacturing</loc>
   <lastmod>2026-04-08T15:39:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.medivex.lk/manufacturing.html</loc>
+  <loc>https://medivex.lk/distribution</loc>
   <lastmod>2026-04-08T15:39:23+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.medivex.lk/distribution.html</loc>
-  <lastmod>2026-04-08T15:39:23+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.medivex.lk/contact.html</loc>
+  <loc>https://medivex.lk/contact</loc>
   <lastmod>2026-04-08T15:39:23+00:00</lastmod>
   <priority>0.80</priority>
 </url>
