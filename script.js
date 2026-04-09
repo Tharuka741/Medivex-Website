@@ -95,14 +95,14 @@ const testimonialData = [
 
 const faqData = [
   {
-    question: "What does Medivex Biotech do?",
+    question: "What products does Medivex Biotech manufacture?",
     answer:
-      "Medivex Biotech is a Sri Lankan pharmaceutical manufacturer, formulator, and exclusive distributor focused on dermatology.",
+      "Medivex Biotech specializes in dermatological products such as shampoos for fungal infections and bath salts for skin rejuvenation and purification",
   },
   {
-    question: "What are the two business arms of the company?",
+    question: "Does Medivex provide international distribution?",
     answer:
-      "The business is built around two core arms: manufacturing and distribution. Together they support both product development and market reach.",
+      "While we do not distribute products outside of Sri Lanka, we are open to discussing opportunities with brands looking to expand internationally. Reach out to us, and we can explore how we can assist in distributing your products globally.",
   },
   {
     question: "Where does Medivex operate?",
@@ -110,14 +110,14 @@ const faqData = [
       "Medivex is Colombo-based and supports island-wide reach, including a network that extends across more than 100 pharmacies in Sri Lanka.",
   },
   {
-    question: "Which brands does Medivex represent?",
+    question: "How can I become a stockist for Medivex products?",
     answer:
-      "The portfolio includes international and local partners such as Neostrata, Cantabria Labs, Nutralike, LSI, StarCombo, Eastatiq, Lifederma, Nexien, and Skin Myth's.",
+      "	If you’re interested in stocking Medivex products, please visit our “Become a Stockist” page or contact us directly for more details.",
   },
   {
-    question: "Who can work with Medivex?",
+    question: "Where can I purchase Medivex products?",
     answer:
-      "The homepage is designed for pharmacies, clinics, aesthetic centres, and brand owners looking for a capable Sri Lankan partner.",
+      "Medivex products are available in over 100 pharmacies island-wide across Sri Lanka. If you’d prefer to purchase directly from us, you can call our hotline or contact us via WhatsApp to place your order.",
   },
 ];
 
