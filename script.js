@@ -531,44 +531,10 @@ function setupProductCards() {
   const defaultCard = cards[0];
   let currentActiveCard = defaultCard;
 
-  const measureProductCardHeight = (card) => {
-    if (!card) return 0;
-
-    const preview = card.querySelector(".product-preview");
-    const detailPanel = card.querySelector(".product-detail-panel");
-    const detailContent = detailPanel?.querySelector(".product-detail-content");
-
-    const previewHeight = preview?.scrollHeight ?? 0;
-
-    let detailHeight = 0;
-    if (detailPanel) {
-      const detailStyles = window.getComputedStyle(detailPanel);
-      const paddingTop = Number.parseFloat(detailStyles.paddingTop) || 0;
-      const paddingBottom = Number.parseFloat(detailStyles.paddingBottom) || 0;
-      const contentHeight = detailContent?.scrollHeight ?? 0;
-      detailHeight = contentHeight + paddingTop + paddingBottom;
-    }
-
-    return Math.ceil(Math.max(previewHeight, detailHeight));
-  };
-
-  const syncProductCardHeight = () => {
-    if (compactProductQuery.matches) {
-      productGrid.style.removeProperty("--product-card-height");
-      return;
-    }
-
-    const activeHeight = measureProductCardHeight(currentActiveCard);
-    if (activeHeight > 0) {
-      productGrid.style.setProperty("--product-card-height", `${activeHeight}px`);
-    }
-  };
-
   const activateCard = (activeCard = defaultCard) => {
     if (compactProductQuery.matches) {
       currentActiveCard = defaultCard;
       productGrid.classList.remove("is-second-active");
-      productGrid.style.removeProperty("--product-card-height");
       cards.forEach((card, index) => {
         card.classList.toggle("is-active", index === 0);
       });
@@ -582,9 +548,6 @@ function setupProductCards() {
     cards.forEach((card) => {
       card.classList.toggle("is-active", card === activeCard);
     });
-
-    syncProductCardHeight();
-    requestAnimationFrame(syncProductCardHeight);
   };
 
   cards.forEach((card) => {
@@ -599,7 +562,6 @@ function setupProductCards() {
 
   const handleViewportChange = () => {
     activateCard(currentActiveCard);
-    syncProductCardHeight();
   };
 
   if (typeof compactProductQuery.addEventListener === "function") {
@@ -607,17 +569,6 @@ function setupProductCards() {
   } else {
     compactProductQuery.addListener(handleViewportChange);
   }
-
-  window.addEventListener("resize", syncProductCardHeight);
-
-  cards.forEach((card) => {
-    const productImage = card.querySelector(".product-photo");
-    if (!productImage || productImage.complete) return;
-
-    productImage.addEventListener("load", syncProductCardHeight);
-  });
-
-  syncProductCardHeight();
 }
 
 function init() {

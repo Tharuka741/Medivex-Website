@@ -1960,27 +1960,21 @@ body.is-scrolled .header-shell {
 }
 
 .product-card-shell {
-  display: grid;
+  display: flex;
+  flex-direction: row;
   height: 100%;
   min-height: 0;
-  will-change: grid-template-columns, height;
-  transition:
-    grid-template-columns 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    gap 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
 }
 
 .product-preview {
-  display: grid;
-  grid-template-rows: auto auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
   min-width: 0;
   height: 100%;
   min-height: 0;
-  align-content: start;
-  will-change: grid-template-rows, border-color;
-  transition:
-    grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.34s ease;
+  transition: border-color 0.34s ease;
 }
 
 .product-stage {
@@ -1988,7 +1982,8 @@ body.is-scrolled .header-shell {
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: start;
+  align-self: stretch;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
@@ -2060,13 +2055,16 @@ body.is-scrolled .header-shell {
 .product-compact-content {
   padding: 14px 18px 18px;
   background: rgba(255, 255, 255, 0.96);
+  flex: 0 0 auto;
   min-height: 0;
   overflow: hidden;
-  will-change: transform, opacity, padding;
+  max-height: 220px;
+  will-change: transform, opacity;
   transition:
+    max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.24s ease,
-    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .product-compact-content h3 {
@@ -2162,13 +2160,13 @@ body.is-scrolled .header-shell {
 
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   .product-grid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+    grid-template-columns: 59% 41%;
     will-change: grid-template-columns;
-    transition: grid-template-columns 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: grid-template-columns 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .product-grid.is-second-active {
-    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.08fr);
+    grid-template-columns: 41% 59%;
   }
 
   .product-card.is-active {
@@ -2176,21 +2174,24 @@ body.is-scrolled .header-shell {
   }
 
   .product-card-shell {
-    grid-template-columns: minmax(0, 1fr) 0fr;
-    height: min(var(--product-card-height, 999px), clamp(420px, 68svh, 620px));
+    height: clamp(420px, 68svh, 620px);
   }
 
   .product-detail-panel {
-    padding: 28px 0;
+    flex: 0 0 auto;
+    max-width: 0;
+    padding: 0;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateX(28px);
+    transform: translateX(20px);
+    will-change: max-width, opacity, transform;
     transition:
+      max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.2s ease,
-      transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 0.58s,
-      padding 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.55s,
+      padding 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .product-detail-content {
@@ -2205,19 +2206,8 @@ body.is-scrolled .header-shell {
     display: grid;
   }
 
-  .product-card.is-active .product-card-shell {
-    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
-  }
-
   .product-card.is-active .product-preview {
-    grid-template-rows: minmax(0, 1fr) 0fr;
-    align-content: stretch;
     border-right: 1px solid rgba(17, 18, 22, 0.06);
-  }
-
-  .product-card.is-active .product-stage {
-    align-self: stretch;
-    height: 100%;
   }
 
   .product-card.is-active .product-photo--default {
@@ -2231,6 +2221,7 @@ body.is-scrolled .header-shell {
   }
 
   .product-card.is-active .product-compact-content {
+    max-height: 0;
     opacity: 0;
     transform: translateY(14px);
     padding-top: 0;
@@ -2238,13 +2229,14 @@ body.is-scrolled .header-shell {
   }
 
   .product-card.is-active .product-detail-panel {
+    max-width: 380px;
     padding: 28px;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     overflow-y: auto;
     transform: translateX(0);
-    transition-delay: 0.26s, 0.26s, 0s, 0s;
+    transition-delay: 0s, 0.26s, 0.08s, 0s, 0s;
   }
 
   .product-card.is-active .product-detail-content {
@@ -2873,7 +2865,7 @@ body.is-scrolled .header-shell {
   }
 
   .product-card-shell {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .product-placeholder-heading {
