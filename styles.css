@@ -2005,7 +2005,7 @@ body.is-scrolled .header-shell {
   position: absolute;
   top: 22px;
   right: 22px;
-  z-index: 1;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2866,7 +2866,26 @@ body.is-scrolled .header-shell {
 
   .product-card-shell {
     flex-direction: column;
+    height: auto;
+    overflow: visible;
   }
+
+  .product-detail-panel {
+    overflow: visible;
+  }
+
+  .product-stage {
+    min-height: clamp(300px, 88vw, 460px);
+  }
+
+  .product-photo--default {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
 
   .product-placeholder-heading {
     flex-direction: column;
